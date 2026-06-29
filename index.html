@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stitch — Design with AI</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Stitch generates UIs for mobile and web applications using Gemini AI, making design ideation fast, interactive, and seamless.">
+    <meta name="keywords" content="Stitch, AI design, Generative UI, Google Labs, UI UX, Design to Code, Figma export">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-grid"></div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="url(#logo-grad)"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00F2FE"/>
+                            <stop offset="1" stop-color="#9D50BB"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>stitch</span>
+                <span class="badge">Beta</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#playground">Playground</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#integration">Figma Link</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#cta" class="btn btn-secondary btn-sm">Sign In</a>
+                <a href="#cta" class="btn btn-primary btn-sm">Launch App</a>
+            </div>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-menu-overlay">
+        <nav class="mobile-nav-links">
+            <a href="#features">Features</a>
+            <a href="#playground">Playground</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#integration">Figma Link</a>
+            <hr class="menu-divider">
+            <a href="#cta" class="btn btn-secondary">Sign In</a>
+            <a href="#cta" class="btn btn-primary">Launch App</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content scroll-reveal">
+                    <div class="promo-pill">
+                        <span class="sparkle-icon">✦</span>
+                        <span>Powered by Gemini 1.5 Pro</span>
+                    </div>
+                    <h1>Stitch UI designs <br><span class="gradient-text">from your thoughts</span></h1>
+                    <p class="hero-subtitle">
+                        The AI-native canvas that transforms natural language prompts, wireframes, and sketches into gorgeous, high-fidelity, interactive interfaces in seconds.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#playground" class="btn btn-primary btn-glow">
+                            <span>Start Designing Free</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#workflow" class="btn btn-secondary">
+                            <span>Watch How it Works</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">10x</span>
+                            <span class="stat-label">Faster Ideation</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">Clean</span>
+                            <span class="stat-label">React & CSS Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Canvas Simulator -->
+                <div class="hero-visual scroll-reveal">
+                    <div class="canvas-window">
+                        <div class="window-header">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="window-title">stitch-canvas-v1.design</div>
+                            <div class="window-actions">
+                                <span class="badge badge-success">Live Sync</span>
+                            </div>
+                        </div>
+                        <div class="window-body">
+                            <!-- Left Sidebar (Layers/Prompts) -->
+                            <aside class="canvas-sidebar">
+                                <div class="sidebar-section">
+                                    <div class="section-title">AI Assistant</div>
+                                    <div class="prompt-input-sim">
+                                        <div class="typing-cursor-container">
+                                            <span id="typed-prompt"></span><span class="typed-cursor">|</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sidebar-section">
+                                    <div class="section-title">Layers</div>
+                                    <ul class="layers-list">
+                                        <li class="layer-item active"><span class="layer-icon">⚏</span> Container</li>
+                                        <li class="layer-item"><span class="layer-icon">🖼</span> HeroImage</li>
+                                        <li class="layer-item"><span class="layer-icon">⚟</span> HeaderText</li>
+                                        <li class="layer-item"><span class="layer-icon">🔘</span> CTAButton</li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <!-- Main Stage / Canvas -->
+                            <div class="canvas-stage">
+                                <div class="canvas-grid-bg"></div>
+                                <div class="simulated-ui-container">
+                                    <!-- Animated UI elements will be injected here by JS -->
+                                    <div id="canvas-ui-preview" class="ui-preview-card">
+                                        <div class="preview-skeleton-image">
+                                            <div class="glow-shimmer"></div>
+                                        </div>
+                                        <div class="preview-skeleton-title"></div>
+                                        <div class="preview-skeleton-text"></div>
+                                        <div class="preview-skeleton-button"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2>Engineered for modern creators</h2>
+                    <p>Stitch bridges the gap between imagination and production-ready frontend code.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Card 1 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#feat-grad-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                <defs>
+                                    <linearGradient id="feat-grad-1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#00F2FE"/>
+                                        <stop offset="1" stop-color="#4FACFE"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Generative UI</h3>
+                        <p>Express layouts in plain English. Describe components, color palettes, or structures and watch them assemble in real-time.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#feat-grad-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                                <defs>
+                                    <linearGradient id="feat-grad-2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#9D50BB"/>
+                                        <stop offset="1" stop-color="#F12711"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>AI-Native Canvas</h3>
+                        <p>No static mockups. Modify spacing, rewrite copy, or completely restructure components directly through conversational feedback.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#feat-grad-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                                <defs>
+                                    <linearGradient id="feat-grad-3" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FF007F"/>
+                                        <stop offset="1" stop-color="#7F00FF"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Design-to-Code</h3>
+                        <p>Get clean, standards-compliant HTML, CSS, or React code instantly. Built with responsive utilities that fit perfectly into your projects.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#feat-grad-4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
+                                <polygon points="12 7 17 12 12 17 12 7"></polygon>
+                                <defs>
+                                    <linearGradient id="feat-grad-4" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#38EF7D"/>
+                                        <stop offset="1" stop-color="#11998E"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Figma Integration</h3>
+                        <p>Bridge Stitch directly with your existing design system. Export layout nodes as fully structured vector layers into Figma.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground Section -->
+        <section id="playground" class="playground-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2>See it in action</h2>
+                    <p>Select a prompt below to see how Stitch generates components on the fly.</p>
+                </div>
+
+                <div class="playground-container scroll-reveal">
+                    <!-- Navigation Tabs -->
+                    <div class="playground-tabs">
+                        <button class="tab-btn active" data-target="dashboard">
+                            <span class="tab-badge blue"></span>
+                            Analytics Dashboard
+                        </button>
+                        <button class="tab-btn" data-target="ecommerce">
+                            <span class="tab-badge purple"></span>
+                            E-Commerce Card
+                        </button>
+                        <button class="tab-btn" data-target="chat">
+                            <span class="tab-badge pink"></span>
+                            Mobile Chat App
+                        </button>
+                    </div>
+
+                    <!-- Interactive Display Window -->
+                    <div class="playground-display">
+                        <div class="display-header">
+                            <div class="display-prompt">
+                                <span class="sparkle-icon">✦</span>
+                                <span id="display-prompt-text">Create a sleek dark-themed analytics dashboard with weekly sales charts.</span>
+                            </div>
+                            <div class="display-code-toggle">
+                                <button class="toggle-btn active" id="btn-preview">Preview</button>
+                                <button class="toggle-btn" id="btn-code">Code</button>
+                            </div>
+                        </div>
+                        
+                        <div class="display-content">
+                            <!-- Preview Tab Content -->
+                            <div class="preview-panel active" id="panel-preview">
+                                <!-- Dynamic content will be rendered here by JS -->
+                                <div class="playground-canvas-wrapper" id="playground-canvas">
+                                    <!-- Initial state is Dashboard -->
+                                </div>
+                            </div>
+
+                            <!-- Code Tab Content -->
+                            <div class="code-panel" id="panel-code">
+                                <pre><code id="code-output" class="language-html"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow / How it works Section -->
+        <section id="workflow" class="workflow-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2>From Idea to Production in 3 Steps</h2>
+                    <p>Designed to fit perfectly into your design and development pipeline.</p>
+                </div>
+
+                <div class="workflow-timeline">
+                    <!-- Step 1 -->
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-number">01</div>
+                        <div class="timeline-content">
+                            <h3>Describe & Stitch</h3>
+                            <p>Type out your requirements, upload wireframes, or sketch on the canvas. The AI immediately compiles layouts and typography.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-number">02</div>
+                        <div class="timeline-content">
+                            <h3>Refine Conversational UI</h3>
+                            <p>Select specific elements, ask for alternatives, adjust spacing, or swap themes. Stitch modifies components dynamically while keeping your layout clean.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="timeline-item scroll-reveal">
+                        <div class="timeline-number">03</div>
+                        <div class="timeline-content">
+                            <h3>Export to Code or Figma</h3>
+                            <p>One-click copy of responsive React/HTML code or instantly sync vector layers to Figma for your design team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figma Integration / Link Section -->
+        <section id="integration" class="integration-section">
+            <div class="container">
+                <div class="integration-container scroll-reveal">
+                    <div class="integration-content">
+                        <h2>Figma sync that actually works</h2>
+                        <p>No more rebuilding designs from scratch. Stitch preserves auto-layout, component hierarchies, typography styles, and color variables, delivering a native-feeling Figma file.</p>
+                        <ul class="integration-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Keeps Figma Auto-Layout intact</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Maintains responsive constraints</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Converts styles to Figma variables</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="integration-visual">
+                        <!-- Morphing Animation UI -->
+                        <div class="morph-box">
+                            <div class="morph-side stitch-side">
+                                <span class="side-label">Stitch Canvas</span>
+                                <div class="mini-component">
+                                    <div class="mini-avatar"></div>
+                                    <div class="mini-details">
+                                        <div class="mini-line w-60"></div>
+                                        <div class="mini-line w-40"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="morph-arrow">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                            <div class="morph-side figma-side">
+                                <span class="side-label">Figma Layers</span>
+                                <div class="figma-layers-sim">
+                                    <div class="figma-layer"><span class="figma-icon">❖</span> Card Frame [Auto Layout]</div>
+                                    <div class="figma-layer indent"><span class="figma-icon">○</span> Avatar Image</div>
+                                    <div class="figma-layer indent"><span class="figma-icon">T</span> Title Text</div>
+                                    <div class="figma-layer indent"><span class="figma-icon">T</span> Subtitle Text</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Footer Section -->
+        <section id="cta" class="cta-section">
+            <div class="container">
+                <div class="cta-box scroll-reveal">
+                    <div class="cta-glow"></div>
+                    <h2>Design the future, faster</h2>
+                    <p>Join the Google Labs experiment and start stitching your ideas into high-fidelity UIs today.</p>
+                    
+                    <form class="cta-form" onsubmit="event.preventDefault(); alert('Signed up! Thank you for trying Stitch.');">
+                        <input type="email" placeholder="Enter your email address" required aria-label="Email Address">
+                        <button type="submit" class="btn btn-primary btn-glow">Get Early Access</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                    </svg>
+                    <span>stitch</span>
+                </div>
+                <p>A Google Labs Generative UI Experiment.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Experiment</h4>
+                    <a href="#features">Features</a>
+                    <a href="#playground">Playground</a>
+                    <a href="#workflow">Workflow</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener">Official Site</a>
+                    <a href="https://labs.google" target="_blank" rel="noopener">Google Labs</a>
+                    <a href="https://ai.google" target="_blank" rel="noopener">Gemini AI</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Google Labs. Built as a high-fidelity responsive concept.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
